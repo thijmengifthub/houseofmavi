@@ -5,7 +5,7 @@
  * door de echte productinformatie (bijv. uit Silvasoft/PIM via het CMS).
  */
 
-const img = (name) => ({ src: `/images/${name}.webp`, sm: `/images/${name}-sm.webp` });
+const img = (name) => ({ src: `./images/${name}.webp`, sm: `./images/${name}-sm.webp` });
 
 export const IMAGES = {
   heroTerrace: img('hero-terrace'),

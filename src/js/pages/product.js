@@ -16,9 +16,9 @@ export function init() {
 
   document.querySelector('[data-pdp]').innerHTML = `
     <nav class="crumbs" aria-label="Kruimelpad">
-      <a class="link-u" href="/">Home</a><span aria-hidden="true">/</span>
-      <a class="link-u" href="/${world}.html">${world === 'indoor' ? 'Indoor' : 'Outdoor'}</a><span aria-hidden="true">/</span>
-      <a class="link-u" href="/${world}.html?cat=${p.category}">${CATEGORIES[p.category].label}</a><span aria-hidden="true">/</span>
+      <a class="link-u" href="./index.html">Home</a><span aria-hidden="true">/</span>
+      <a class="link-u" href="./${world}.html">${world === 'indoor' ? 'Indoor' : 'Outdoor'}</a><span aria-hidden="true">/</span>
+      <a class="link-u" href="./${world}.html?cat=${p.category}">${CATEGORIES[p.category].label}</a><span aria-hidden="true">/</span>
       <span>${esc(p.name)}</span>
     </nav>
 
@@ -38,7 +38,7 @@ export function init() {
     </div>
 
     <div class="pinfo">
-      <p class="pinfo__coll">Collectie <a class="link-u" href="/${world}.html?coll=${p.collection}">${coll.name}</a> · ${CATEGORIES[p.category].label}</p>
+      <p class="pinfo__coll">Collectie <a class="link-u" href="./${world}.html?coll=${p.collection}">${coll.name}</a> · ${CATEGORIES[p.category].label}</p>
       <h1>${esc(p.name)}</h1>
       <p class="pinfo__short">${esc(p.short)}</p>
       <div class="pinfo__badges">
@@ -61,14 +61,14 @@ export function init() {
       <div class="pinfo__ctas">
         <button class="btn btn--block" type="button" data-inquiry-open data-inquiry-product="${p.id}">Vraag informatie aan <span class="arrow" aria-hidden="true"></span></button>
         <div class="pinfo__ctas-row">
-          <a class="btn btn--ghost" href="/samenwerken.html?product=${p.id}#afspraak">Bekijk in de showroom</a>
+          <a class="btn btn--ghost" href="./samenwerken.html?product=${p.id}#afspraak">Bekijk in de showroom</a>
           <button class="btn btn--ghost" type="button" data-list-toggle="${p.id}" aria-pressed="${listed}" data-label-on="Op uw interesselijst" data-label-off="Op interesselijst">
             <span data-label>${listed ? 'Op uw interesselijst' : 'Op interesselijst'}</span>
           </button>
         </div>
         <p class="dealer-hint">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-          <span>Dealer? <a href="/dealer.html">Log in</a> voor prijzen, voorraad en beeldmateriaal.</span>
+          <span>Dealer? <a href="./dealer.html">Log in</a> voor prijzen, voorraad en beeldmateriaal.</span>
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export function init() {
         <div class="acc__body downloads">
           <a href="#" data-demo>Productblad (PDF) <small>Demo</small></a>
           <a href="#" data-demo>Onderhoudsadvies (PDF) <small>Demo</small></a>
-          <a href="/dealer.html">Beeldmateriaal in hoge resolutie <small>Dealerportaal</small></a>
+          <a href="./dealer.html">Beeldmateriaal in hoge resolutie <small>Dealerportaal</small></a>
         </div>
       </details>
     </div>`;
@@ -109,9 +109,9 @@ export function init() {
         <p class="eyebrow" data-reveal>Over de collectie</p>
         <h2 class="display display--l" data-lines><span class="line"><span>${coll.name}.</span></span><span class="line"><span><em>${esc(coll.line)}</em></span></span></h2>
         <p class="lead" data-reveal style="margin-top:24px">${esc(coll.text)}</p>
-        ${scene ? `<a class="link-arrow" data-reveal href="/inspiratie.html#${scene.id}">Bekijk de setting “${esc(scene.title)}” <span class="arrow" aria-hidden="true"></span></a>` : ''}
+        ${scene ? `<a class="link-arrow" data-reveal href="./inspiratie.html#${scene.id}">Bekijk de setting “${esc(scene.title)}” <span class="arrow" aria-hidden="true"></span></a>` : ''}
       </div>
-      <figure class="media pdp-story__img" data-mask><img src="/images/detail-rope.webp" alt="Detail van touw en teak" loading="lazy"></figure>
+      <figure class="media pdp-story__img" data-mask><img src="./images/detail-rope.webp" alt="Detail van touw en teak" loading="lazy"></figure>
     </div></div>`;
 
   // Gerelateerd
@@ -120,7 +120,7 @@ export function init() {
     ...PRODUCTS.filter((x) => x.collection !== p.collection && x.worlds.some((w) => p.worlds.includes(w))),
   ].slice(0, 6);
   document.querySelector('[data-coll-title]').innerHTML = `Maak de setting <em>compleet</em>`;
-  document.querySelector('[data-coll-all]').href = `/${world}.html?coll=${p.collection}`;
+  document.querySelector('[data-coll-all]').href = `./${world}.html?coll=${p.collection}`;
   const track = document.querySelector('[data-rail-track]');
   track.innerHTML = related.map((r) => productCard(r, { reveal: true, tag: r.collection === p.collection ? `Collectie ${COLLECTIONS[r.collection].name}` : '' })).join('');
   initRail(document.querySelector('[data-rail]'));

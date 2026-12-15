@@ -25,7 +25,7 @@ function fillMegaCategories() {
     PRODUCTS.filter((p) => p.worlds.includes(world)).forEach((p) => (counts[p.category] = (counts[p.category] || 0) + 1));
     const html = Object.keys(CATEGORIES)
       .filter((k) => counts[k])
-      .map((k) => `<li><a href="/${world}.html?cat=${k}">${CATEGORIES[k].label} <small>${counts[k]}</small></a></li>`)
+      .map((k) => `<li><a href="./${world}.html?cat=${k}">${CATEGORIES[k].label} <small>${counts[k]}</small></a></li>`)
       .join('');
     document.querySelectorAll(`[data-mega-cats="${world}"]`).forEach((ul) => (ul.innerHTML = html));
   });
@@ -125,9 +125,10 @@ function initNotes() {
     document.body.classList.toggle('show-notes', on);
     btn.setAttribute('aria-pressed', String(on));
     btn.querySelector('[data-notes-label]').textContent = on ? 'notities verbergen' : 'notities tonen';
-    sessionStorage.setItem('mavi-notes', on ? '1' : '');
+    try { sessionStorage.setItem('mavi-notes', on ? '1' : ''); } catch {}
   };
-  set(sessionStorage.getItem('mavi-notes') === '1');
+  let saved = false; try { saved = sessionStorage.getItem('mavi-notes') === '1'; } catch {}
+  set(saved);
   btn.addEventListener('click', () => set(!document.body.classList.contains('show-notes')));
 }
 

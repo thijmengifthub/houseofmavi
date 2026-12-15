@@ -30,9 +30,8 @@ function initTabs() {
     if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length], true);
   });
   // Doelgroep vanaf de homepage voorselecteren
-  const pre = sessionStorage.getItem('mavi-tab');
+  let pre = null; try { pre = sessionStorage.getItem('mavi-tab'); sessionStorage.removeItem('mavi-tab'); } catch {}
   if (pre) {
-    sessionStorage.removeItem('mavi-tab');
     const t = tabs.find((x) => x.dataset.tab === pre);
     if (t) select(t);
   }

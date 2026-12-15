@@ -14,8 +14,8 @@ const state = Object.fromEntries(KEYS.map((k) => [k, []]));
 let sort = 'aanbevolen';
 
 const MOOD = {
-  indoor: { img: IMAGES.indoorDining, title: 'De ronde tafel', text: 'Hoe Rami en Rupa samen een eetkamer vormen.', href: '/inspiratie.html#lange-tafel' },
-  outdoor: { img: IMAGES.outdoorPool, title: 'Aan het water', text: 'Kayu ligbedden in een setting rond het zwembad.', href: '/inspiratie.html#zwembad' },
+  indoor: { img: IMAGES.indoorDining, title: 'De ronde tafel', text: 'Hoe Rami en Rupa samen een eetkamer vormen.', href: './inspiratie.html#lange-tafel' },
+  outdoor: { img: IMAGES.outdoorPool, title: 'Aan het water', text: 'Kayu ligbedden in een setting rond het zwembad.', href: './inspiratie.html#zwembad' },
 };
 const QUOTE = {
   indoor: 'Binnen werkt dezelfde taal als buiten: natuurlijke materialen, ruimte en licht.',
@@ -159,7 +159,7 @@ function render(animate = true) {
   // URL bijwerken
   const params = new URLSearchParams();
   KEYS.forEach((k) => state[k].length && params.set(k, state[k].join(',')));
-  history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname);
+  try { history.replaceState(null, '', params.toString() ? `?${params}` : location.pathname); } catch {}
 
   // Grid, afgewisseld met een sfeerbeeld en een citaat
   const filtered = KEYS.some((k) => state[k].length);

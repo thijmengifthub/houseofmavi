@@ -19,7 +19,7 @@ export function productCard(p, { tag = '', reveal = true } = {}) {
     </div>
     <div class="pcard__body">
       <div>
-        <h3 class="pcard__name"><a class="pcard__link" href="/product.html?id=${p.id}">${esc(p.name)}</a></h3>
+        <h3 class="pcard__name"><a class="pcard__link" href="./product.html?id=${p.id}">${esc(p.name)}</a></h3>
         <p class="pcard__meta">${COLLECTIONS[p.collection].name} · ${CATEGORIES[p.category].label}</p>
         ${sw ? `<div class="pcard__swatches" aria-label="${p.finishes.length} afwerkingen">${sw}</div>` : ''}
       </div>
@@ -73,7 +73,7 @@ export function mountHotspots(sceneEl, spots, { onHover } = {}) {
       <div>
         <p class="spot-card__name">${esc(p.name)}</p>
         <p class="spot-card__meta">Collectie ${COLLECTIONS[p.collection].name}</p>
-        <a class="link-arrow" href="/product.html?id=${p.id}">Bekijk product <span class="arrow" aria-hidden="true"></span></a>
+        <a class="link-arrow" href="./product.html?id=${p.id}">Bekijk product <span class="arrow" aria-hidden="true"></span></a>
       </div>`;
     // Kaart aan de juiste kant van de hotspot plaatsen
     const right = s.x > 60;

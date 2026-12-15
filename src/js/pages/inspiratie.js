@@ -31,7 +31,7 @@ export function init() {
           <div class="story__products" data-reveal>
             <p class="small" style="margin:18px 0 6px">In deze setting</p>
             ${products.map((p) => `
-              <a href="/product.html?id=${p.id}" data-prod="${p.id}">
+              <a href="./product.html?id=${p.id}" data-prod="${p.id}">
                 <img src="${p.image.sm}" alt="" loading="lazy">
                 <span><strong>${esc(p.name)}</strong><small>${COLLECTIONS[p.collection].name} · ${CATEGORIES[p.category].label}</small></span>
                 <span class="arrow" aria-hidden="true"></span>

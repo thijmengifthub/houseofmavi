@@ -22,6 +22,7 @@ const includePartials = () => ({
 const pages = ['index', 'indoor', 'outdoor', 'product', 'inspiratie', 'over', 'samenwerken', 'verkooppunten', 'dealer'];
 
 export default defineConfig({
+  base: './',
   plugins: [includePartials()],
   build: {
     rollupOptions: {

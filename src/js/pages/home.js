@@ -8,7 +8,7 @@ export function init() {
   if (scene) mountHotspots(scene, SCENES.find((s) => s.id === scene.dataset.scene).spots);
   cursorImage();
   document.querySelectorAll('[data-audience] [data-tab]').forEach((row) =>
-    row.addEventListener('click', () => sessionStorage.setItem('mavi-tab', row.dataset.tab))
+    row.addEventListener('click', () => { try { sessionStorage.setItem('mavi-tab', row.dataset.tab); } catch {} })
   );
 }
 
@@ -16,7 +16,7 @@ function worldCats() {
   document.querySelectorAll('[data-world-cats]').forEach((el) => {
     const world = el.dataset.worldCats;
     const cats = [...new Set(PRODUCTS.filter((p) => p.worlds.includes(world)).map((p) => p.category))];
-    el.innerHTML = cats.map((c) => `<a href="/${world}.html?cat=${c}">${CATEGORIES[c].label}</a>`).join('');
+    el.innerHTML = cats.map((c) => `<a href="./${world}.html?cat=${c}">${CATEGORIES[c].label}</a>`).join('');
   });
 }
 
@@ -42,7 +42,7 @@ function featured() {
           <p class="display display--l" style="margin-bottom:14px">${esc(intro.name)}</p>
           <p style="color:rgba(244,239,231,.8)">${esc(intro.text)}</p>
         </div>
-        <a class="link-arrow" href="/outdoor.html${coll === 'alle' ? '' : `?coll=${coll}`}">Bekijk de collectie <span class="arrow" aria-hidden="true"></span></a>
+        <a class="link-arrow" href="./outdoor.html${coll === 'alle' ? '' : `?coll=${coll}`}">Bekijk de collectie <span class="arrow" aria-hidden="true"></span></a>
       </div>
       ${list.map((p) => productCard(p, { reveal: false })).join('')}`;
     track.querySelectorAll('.pcard, .rail__intro').forEach((el, i) => {

@@ -10,7 +10,7 @@ const KEY = 'mavi-list';
 const read = () => {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
 };
-const write = (ids) => localStorage.setItem(KEY, JSON.stringify(ids));
+const write = (ids) => { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch {} };
 
 export const getList = () => read().filter(byId);
 export const isListed = (id) => read().includes(id);
@@ -70,7 +70,7 @@ function renderList(bump) {
     const p = byId(id);
     return `<li>
       <img src="${p.image.sm}" alt="">
-      <div><a href="/product.html?id=${p.id}"><strong>${p.name}</strong></a><small>Collectie ${COLLECTIONS[p.collection].name}</small></div>
+      <div><a href="./product.html?id=${p.id}"><strong>${p.name}</strong></a><small>Collectie ${COLLECTIONS[p.collection].name}</small></div>
       <button class="remove" type="button" data-remove="${p.id}">Verwijder</button>
     </li>`;
   }).join('');
