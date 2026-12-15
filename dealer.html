@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dealerlogin · House of MAVI</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg">
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="dealer" data-nav="">
+<main id="main" class="login" data-note="Dealerlogin (uit de presentatie). Alleen de ingang is uitgewerkt; het portaal zelf (producten, voorraad, inkoop- en adviesprijzen, orders) is een vervolgfase, mogelijk gekoppeld aan Silvasoft.">
+  <div class="login__media"><img src="/images/indoor-arch.webp" alt="" style="object-position:30% 50%"></div>
+  <div class="login__panel">
+    <a class="logo" href="/" aria-label="House of MAVI, naar de homepage"><span class="logo__small">House of</span><span class="logo__big">MAVI</span></a>
+    <form class="form" data-login novalidate>
+      <p class="eyebrow">Dealerportaal</p>
+      <h1 class="display display--m" style="margin-bottom:28px">Welkom terug</h1>
+      <div class="form__grid" style="grid-template-columns:1fr">
+        <label class="field"><span>E-mailadres</span><input name="email" type="email" required autocomplete="username"></label>
+        <label class="field"><span>Wachtwoord</span><input name="password" type="password" required autocomplete="current-password"></label>
+      </div>
+      <button class="btn btn--block" type="submit">Inloggen <span class="arrow" aria-hidden="true"></span></button>
+      <p class="form__note" data-login-msg>Nog geen toegang? <a class="link-u" href="/samenwerken.html">Word partner</a>.</p>
+    </form>
+    <ul class="login__features">
+      <li>— Alle producten en collecties, met voorraad</li>
+      <li>— Inkoop- en adviesverkoopprijzen</li>
+      <li>— Orders, bezorgdata en beeldmateriaal</li>
+    </ul>
+  </div>
+</main>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
