@@ -35,7 +35,7 @@ Tip: klik linksonder op **Concept · notities tonen**. Op elke pagina verschijne
 **"Het gevoel van een zomer in het zuiden."** Niet het losse product staat centraal, maar de sfeer en de setting waarin het product thuishoort. De site werkt als een rustig, redactioneel magazine dat ook een goed werkende catalogus en een zakelijk contactpunt is.
 
 - **Kleur**: kalkwit (`#f4efe7`), zand, linnen en steen als basis. Teak en terracotta als warme accenten. Olijf en nacht voor donkere, contrasterende secties. Geen felle kleuren en geen mediterrane clichés zoals blauw-wit of mozaïek.
-- **Typografie**: Cormorant Garamond (licht, met cursief als accent) voor koppen, voor een elegante redactionele toon. Jost voor de bodytekst, helder en modern.
+- **Typografie**: Manrope voor de hele site. Titels in Manrope Bold, in hoofdletters. Lopende tekst in Manrope Regular. Citaten blijven in Regular zonder hoofdletters, zodat ze rustig leesbaar zijn.
 - **Ritme**: elke sectie heeft een eigen opbouw (typografisch statement, beeldvullende splitsing, horizontale rail, donkere vakmanschapssectie, interactieve scène, lijst met hover-beeld). Zo voelen secties niet als herhalingen van hetzelfde blok.
 - **Beeld**: groot, warm licht en veel lucht. Productfoto's op een warme, egale achtergrond, die bij hover overgaan in een sfeerbeeld.
 
