@@ -204,9 +204,13 @@ const addressLines = [contact.street || contact.area, [contact.postalCode, conta
   .hours dt {
     color: var(--sk-sand);
   }
+  .hours dd {
+    white-space: nowrap;
+  }
 
   .footer-logo {
-    padding-block: clamp(3rem, 7vw, 6rem) 2rem;
+    max-width: 34rem;
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
   }
   .footer-logo :global(svg) {
     width: 100%;
@@ -232,6 +236,10 @@ const addressLines = [contact.street || contact.area, [contact.postalCode, conta
     }
     .footer-grid {
       grid-template-columns: 1fr 1fr;
+    }
+    .footer-grid > .col:nth-child(2) {
+      grid-column: 1 / -1;
+      max-width: 22rem;
     }
     .footer {
       padding-bottom: 6rem; /* ruimte voor de mobiele actiebalk */

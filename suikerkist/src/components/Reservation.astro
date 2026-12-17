@@ -2,25 +2,23 @@
 import Photo from './Photo.astro';
 import ReserveButton from './ReserveButton.astro';
 import ReservationEmbed from './ReservationEmbed.astro';
-import img from '../assets/photos/lunch-bruschetta-staand.jpg';
-import { reservation, hasReservation, contact } from '../config/site';
+import img from '../assets/photos/suikerkist-blond-terras.jpg';
+import { reservation, hasReservation, contact, openingHours } from '../config/site';
 
 const isEmbed = reservation.mode === 'embed' && reservation.url !== '';
 const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
 ---
 
-<section class="reserve texture-ink" id="reserveren" aria-labelledby="reserve-title">
+<section class="reserve surface-cream" id="reserveren" aria-labelledby="reserve-title">
   <div class="wrap reserve-grid">
-    <figure class="reserve-photo" data-reveal="clip">
+    <figure class="reserve-photo" data-reveal="photo">
       <div class="reserve-photo-clip">
-      <div class="reserve-photo-inner" data-parallax="0.07">
         <Photo
           src={img}
-          alt="Een gedekte tafel bij Suikerkist met stracciatella en prosciutto op zuurdesembrood"
-          sizes="(min-width: 900px) 38vw, 100vw"
-          position="center 55%"
+          alt="Suikerkist Blond van Frontaal Brewing Co. wordt ingeschonken op het terras"
+          sizes="(min-width: 1440px) 560px, (min-width: 900px) 40vw, 100vw"
+          position="center 40%"
         />
-      </div>
       </div>
       <span class="stamp script" aria-hidden="true">Tot zo!</span>
     </figure>
@@ -32,9 +30,7 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
         <span class="line" style="--i:1"><span>een <em>tafel</em></span></span>
       </h2>
 
-      <ul class="moments" data-reveal style="--delay:.1s" aria-label="Momenten">
-        {moments.map((m) => <li>{m}</li>)}
-      </ul>
+      <p class="moments" data-reveal style="--delay:.1s">{moments.join(' · ')}</p>
 
       <div class="reserve-action" data-reveal style="--delay:.2s">
         {
@@ -42,7 +38,7 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
             <ReservationEmbed />
           ) : hasReservation ? (
             <>
-              <ReserveButton label="Kies je datum & tijd" />
+              <ReserveButton label="Kies je datum & tijd" variant="ink" />
               {contact.phone && (
                 <p class="reserve-phone">
                   Liever even bellen?{' '}
@@ -90,6 +86,22 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
           )
         }
       </div>
+
+      {
+        openingHours.length > 0 && (
+          <div class="reserve-hours" data-reveal style="--delay:.25s">
+            <h3 class="eyebrow">Openingstijden</h3>
+            <dl>
+              {openingHours.map((h) => (
+                <div>
+                  <dt>{h.days}</dt>
+                  <dd>{h.hours}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>
@@ -109,70 +121,83 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
   .reserve-photo {
     position: relative;
     aspect-ratio: 4 / 5;
-    overflow: visible;
   }
   .reserve-photo-clip {
     position: absolute;
     inset: 0;
     overflow: hidden;
   }
-  .reserve-photo-inner {
-    height: 112%;
-    margin-top: -6%;
-  }
   .stamp {
     position: absolute;
-    right: -1.5rem;
+    right: -1.25rem;
     bottom: 2rem;
-    padding: 0.6rem 1.2rem 0.9rem;
+    padding: 0.55rem 1.1rem 0.8rem;
     background: var(--sk-red);
     color: var(--sk-cream);
-    font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+    font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem);
     line-height: 1;
-    transform: rotate(-7deg);
-    box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
+    transform: rotate(-6deg);
   }
 
   .reserve-eyebrow {
-    color: var(--sk-gold);
+    color: var(--sk-green-dark);
     margin-bottom: 1rem;
   }
   .reserve-title {
     font-size: var(--step-4);
-    color: var(--sk-cream);
+    color: var(--sk-ink);
   }
   .reserve-title em {
     font-style: normal;
-    color: var(--sk-gold);
+    color: var(--sk-green-dark);
   }
   .moments {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-    margin-block: 2rem 2.5rem;
-  }
-  .moments li {
-    padding: 0.45rem 0.9rem 0.35rem;
-    border: 1px solid rgb(214 190 108 / 0.5);
+    margin-block: 1.5rem 2rem;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    letter-spacing: 0.06em;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--sk-sand);
+    color: rgb(30 30 28 / 0.7);
   }
   .reserve-action :global(.btn) {
     min-width: min(100%, 20rem);
     font-size: 1.7rem;
     min-height: 4rem;
   }
+  .reserve-action :global(.btn::before) {
+    background: var(--sk-gold);
+  }
+  .reserve-action :global(.btn:hover),
+  .reserve-action :global(.btn:focus-visible) {
+    border-color: var(--sk-gold);
+  }
   .reserve-phone {
     margin-top: 1.25rem;
-    color: var(--sk-sand);
+    color: rgb(30 30 28 / 0.75);
   }
   .reserve-phone a {
-    color: var(--sk-cream);
+    color: var(--sk-ink);
+    font-weight: 500;
+  }
+  .reserve-hours {
+    margin-top: clamp(2.5rem, 4vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(30 30 28 / 0.15);
+    max-width: 26rem;
+  }
+  .reserve-hours h3 {
+    color: var(--sk-green-dark);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .reserve-hours div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.15rem;
+  }
+  .reserve-hours dt {
+    color: rgb(30 30 28 / 0.7);
   }
   .fallback {
     display: grid;
@@ -197,7 +222,7 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
       bottom: -1.25rem;
     }
     .reserve-title {
-      font-size: clamp(3.6rem, 17vw, 6rem);
+      font-size: clamp(3.4rem, 16vw, 5.5rem);
     }
     .reserve-action :global(.btn) {
       width: 100%;

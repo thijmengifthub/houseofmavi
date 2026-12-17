@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import ReserveButton from './ReserveButton.astro';
-import { hasReservation } from '../config/site';
+import { hasReservation, menus } from '../config/site';
 
 const nav = [
   { href: '#menukaart', label: 'Menukaart' },
@@ -61,7 +61,20 @@ const nav = [
         }
       </ol>
     </nav>
-    <p class="mobile-nav-tag script">Beer, Gin, Bar &amp; Good Vibes</p>
+    <div class="mobile-nav-foot">
+      <ReserveButton class="mobile-nav-cta" />
+      <p class="mobile-nav-menus">
+        <span class="eyebrow">Direct naar de kaart</span>
+        {
+          menus.map((m) => (
+            <a class="link-line" href={m.file} target="_blank" rel="noopener">
+              {m.label}
+              <span class="sr-only"> (PDF, opent in een nieuw tabblad)</span>
+            </a>
+          ))
+        }
+      </p>
+    </div>
   </div>
 </header>
 
@@ -241,14 +254,30 @@ const nav = [
     letter-spacing: 0.1em;
   }
   .mobile-nav .display {
-    font-size: clamp(3rem, 14vw, 5rem);
+    font-size: clamp(2.6rem, 11vw, 4rem);
     color: var(--sk-cream);
   }
   .mobile-nav a:hover .display {
     color: var(--sk-gold);
   }
-  .mobile-nav-tag {
-    font-size: 1.9rem;
+  .mobile-nav-foot {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .mobile-nav-foot :global(.mobile-nav-cta) {
+    width: 100%;
+    min-height: 3.75rem;
+    font-size: 1.6rem;
+  }
+  .mobile-nav-menus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    color: var(--sk-cream);
+  }
+  .mobile-nav-menus .eyebrow {
+    flex-basis: 100%;
     color: var(--sk-ink);
   }
 

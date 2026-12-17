@@ -31,7 +31,7 @@ npm run preview
 
 Bekijk de productiebuild lokaal op http://localhost:4321.
 
-> De eerste build duurt ±1 minuut, omdat alle foto's dan in AVIF, WebP en JPEG op meerdere formaten worden gegenereerd. Daarna gebruikt Astro een cache.
+> De eerste build duurt ±1 minuut, omdat alle foto's dan in WebP en JPEG op meerdere formaten worden gegenereerd. Daarna gebruikt Astro een cache.
 
 ---
 
@@ -86,8 +86,9 @@ gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 \
 
 ## Fotografie
 
-- Bronfoto's staan in `src/assets/photos/`. Ze zijn gecomprimeerd tot **maximaal 300 KB** (JPEG, mozjpeg, hoogst mogelijke kwaliteit, max. 2000 px).
-- Bij de build maakt Astro daar automatisch responsive **AVIF + WebP + JPEG** van in 4–5 breedtes. Elke variant blijft onder de 300 KB.
+- Bronfoto's ("masters") staan ongecomprimeerd in `src/assets/photos/`, in de hoogste resolutie die beschikbaar is. Comprimeer deze bestanden **niet** zelf.
+- Bij de build maakt Astro daar automatisch **WebP + JPEG-fallback** van (kwaliteit 85) in breedtes van 640 tot 3200 px, nooit groter dan het origineel. Via `sizes` laadt een telefoon een klein bestand en een groot retina-scherm het scherpste bestand.
+- AVIF is bewust uitgezet: bij deze kwaliteit werden de bestanden groter dan WebP zonder zichtbare winst.
 - Foto's worden altijd geplaatst via [`src/components/Photo.astro`](src/components/Photo.astro) (lazy loading, `sizes`, juiste formaten). De hero-foto laadt met voorrang.
 
 Een foto toevoegen of vervangen:
@@ -96,7 +97,7 @@ Een foto toevoegen of vervangen:
 npm run optimize:photos -- pad/naar/originele-fotos
 ```
 
-Dit comprimeert alles in die map naar `src/assets/photos/` (≤ 300 KB). Importeer de foto daarna in het component, bijvoorbeeld:
+Dit zet alles in die map klaar in `src/assets/photos/` als hoogwaardige JPEG (kwaliteit 90, max. 3200 px). Gebruik altijd de originele camera- of fotograafbestanden. Importeer de foto daarna in het component, bijvoorbeeld:
 
 ```astro
 import nieuweFoto from '../assets/photos/nieuwe-foto.jpg';
@@ -116,17 +117,17 @@ suikerkist/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── scripts/
-│   └── optimize-photos.mjs  Foto's comprimeren tot ≤ 300 KB
+│   └── optimize-photos.mjs  Originele foto's klaarzetten (max. 3200 px)
 ├── src/
 │   ├── assets/
-│   │   ├── photos/          Fotografie (≤ 300 KB per foto)
+│   │   ├── photos/          Fotografie (hoge-resolutie masters)
 │   │   ├── brand/           Logo, ratje, bladeren, tekeningen, gin-fles, texturen
 │   │   └── fonts-source/    Originele lettertypebestanden (bron voor de woff2's)
 │   ├── components/
 │   │   ├── Header.astro       Navigatie + mobiel menu
 │   │   ├── Hero.astro         Openingssectie
 │   │   ├── Intro.astro        Introductie (redactioneel)
-│   │   ├── Atmosphere.astro   Sfeerbeleving (fotocompositie)
+│   │   ├── Atmosphere.astro   Sfeerbeleving (twee rustige fotorijen)
 │   │   ├── Band.astro         Lopende band met merkslogans
 │   │   ├── Menu.astro         Menukaart (PDF-links)
 │   │   ├── Reservation.astro  Reserveren
@@ -180,9 +181,10 @@ suikerkist/
 
 Alles staat in [`src/scripts/motion.ts`](src/scripts/motion.ts) en `global.css`:
 
-- **Reveals** met `data-reveal` (fade-up), `data-reveal="clip"` (foto die van onder opent) en `data-lines` (koppen regel voor regel).
-- **Parallax** met `data-parallax="0.06"`: kleine factor, foto's verschuiven nooit buiten hun kader. Op mobiel bewegen foto's niet.
-- De hero-foto zoomt eenmalig langzaam in. De band loopt langzaam en pauzeert bij hover.
+- **Reveals** met `data-reveal` (korte fade-up), `data-reveal="photo"` (rustige fade voor foto's) en `data-lines` (koppen regel voor regel).
+- Bewust **geen parallax en geen zoom** op foto's: dat oogt rustiger en houdt de fotografie scherp.
+- De hero-foto fadet eenmalig in. De band loopt langzaam en pauzeert bij hover.
+- In de hero toont een klein script "Vandaag open …" op basis van `openingHours` in de config.
 - Geen scroll-hijacking en geen laadanimatie. Bij **prefers-reduced-motion** staat alle beweging uit.
 - Zonder JavaScript is alle inhoud direct zichtbaar (de `.js`-class wordt pas door script gezet).
 

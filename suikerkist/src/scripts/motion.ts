@@ -1,7 +1,6 @@
 /**
  * Suikerkist: interactie en beweging (±2 KB).
  * - Reveal-animaties via IntersectionObserver
- * - Lichte parallax op [data-parallax] (factor = snelheid, max. enkele tientallen px)
  * - Header: verbergen bij omlaag scrollen, tonen bij omhoog
  * - Mobiele navigatie + mobiele actiebalk
  * Alles respecteert prefers-reduced-motion.
@@ -26,35 +25,6 @@ if (reduceMotion.matches || !('IntersectionObserver' in window)) {
     { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
   );
   revealEls.forEach((el) => io.observe(el));
-}
-
-/* ---------- Parallax ---------- */
-const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
-const finePointer = window.matchMedia('(min-width: 900px)');
-let ticking = false;
-
-function updateParallax() {
-  ticking = false;
-  if (reduceMotion.matches) return;
-  const vh = window.innerHeight;
-  for (const el of parallaxEls) {
-    const host = el.parentElement ?? el;
-    const r = host.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > vh + 200) continue;
-    // Op mobiel alleen decoratieve elementen bewegen, geen foto's
-    if (!finePointer.matches && el.closest('figure')) {
-      el.style.transform = '';
-      continue;
-    }
-    const speed = parseFloat(el.dataset.parallax || '0');
-    let offset = (r.top + r.height / 2 - vh / 2) * speed;
-    // Foto's nooit verder verschuiven dan de overmaat, zodat er geen rand zichtbaar wordt
-    if (el.closest('figure')) {
-      const room = Math.max(0, (el.offsetHeight - host.clientHeight) / 2);
-      offset = Math.max(-room, Math.min(room, offset));
-    }
-    el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-  }
 }
 
 /* ---------- Header + mobiele balk ---------- */
@@ -82,17 +52,18 @@ function updateChrome() {
   lastY = y;
 }
 
+let ticking = false;
 function onScroll() {
-  updateChrome();
-  if (!ticking && parallaxEls.length) {
-    ticking = true;
-    requestAnimationFrame(updateParallax);
-  }
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    updateChrome();
+  });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll, { passive: true });
-onScroll();
-updateParallax();
+updateChrome();
 
 /* ---------- Mobiele navigatie ---------- */
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');

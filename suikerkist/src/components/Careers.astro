@@ -10,15 +10,13 @@ const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
 
 <section class="careers texture-green" id="werken-bij" aria-labelledby="careers-title">
   <div class="wrap careers-grid">
-    <figure class="careers-photo" data-reveal="clip">
-      <div class="careers-photo-inner" data-parallax="0.06">
-        <Photo
-          src={teamImg}
-          alt="Twee lachende medewerkers in leren Suikerkist-schorten aan de bar voor de gevel met het ratje"
-          sizes="(min-width: 900px) 34vw, 100vw"
-          position="center 30%"
-        />
-      </div>
+    <figure class="careers-photo" data-reveal="photo">
+      <Photo
+        src={teamImg}
+        alt="Twee lachende medewerkers in leren Suikerkist-schorten aan de bar voor de gevel met het ratje"
+        sizes="(min-width: 1440px) 520px, (min-width: 900px) 36vw, 100vw"
+        position="center 30%"
+      />
     </figure>
 
     <div class="careers-body">
@@ -72,11 +70,7 @@ const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
     position: relative;
     aspect-ratio: 2 / 3;
     overflow: hidden;
-    box-shadow: 1.25rem 1.25rem 0 var(--sk-ink);
-  }
-  .careers-photo-inner {
-    height: 112%;
-    margin-top: -6%;
+    box-shadow: 0.9rem 0.9rem 0 var(--sk-ink);
   }
   .careers-photo :global(img) {
     width: 100%;
@@ -87,11 +81,8 @@ const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
     position: relative;
   }
   .rat {
-    position: absolute;
-    right: clamp(0rem, 6vw, 5rem);
-    top: -2.5rem;
-    width: clamp(5rem, 10vw, 9.5rem);
-    rotate: 6deg;
+    width: clamp(3.5rem, 5vw, 5rem);
+    margin-bottom: 1.25rem;
   }
   .rat :global(svg) {
     width: 100%;
@@ -104,7 +95,7 @@ const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
   .careers-title {
     font-size: var(--step-3);
     color: var(--sk-cream);
-    max-width: 14ch;
+    max-width: 18ch;
   }
   .careers-title em {
     font-style: normal;
@@ -133,11 +124,6 @@ const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
     }
     .careers-title {
       font-size: clamp(2.8rem, 12vw, 4.2rem);
-      padding-right: 5rem;
-    }
-    .rat {
-      top: 0.5rem;
-      width: 4.75rem;
     }
     .careers-cta :global(.btn) {
       width: 100%;

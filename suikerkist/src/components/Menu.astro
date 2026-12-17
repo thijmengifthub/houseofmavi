@@ -2,15 +2,10 @@
 import { Image } from 'astro:assets';
 import { menus } from '../config/site';
 import gin from '../assets/brand/suikerkist-gin.webp';
-import glas from '../assets/brand/tekening-glas.png';
-import karaf from '../assets/brand/tekening-karaf.png';
-import fles from '../assets/brand/tekening-fles.png';
 import leafRaw from '../assets/brand/blad-langwerpig.svg?raw';
-import leafRaw2 from '../assets/brand/blad.svg?raw';
 import { inlineSvg } from '../lib/svg';
 
-const leafLong = inlineSvg(leafRaw, { prefix: 'mleaf', recolor: { '#617b4b': '#3f5536' } });
-const leafRound = inlineSvg(leafRaw2, { prefix: 'mleafb', recolor: { '#75955b': '#557448' } });
+const leaf = inlineSvg(leafRaw, { prefix: 'mleaf', recolor: { '#617b4b': '#557448' } });
 
 const notes: Record<string, string> = {
   lunch: 'Baguettes, bao buns & sandwiches',
@@ -20,43 +15,43 @@ const notes: Record<string, string> = {
 ---
 
 <section class="menu texture-green" id="menukaart" aria-labelledby="menu-title">
-  <div class="leaf leaf--l" aria-hidden="true" data-parallax="0.1" set:html={leafLong} />
-  <div class="leaf leaf--r" aria-hidden="true" data-parallax="-0.08" set:html={leafRound} />
+  <div class="leaf" aria-hidden="true" set:html={leaf} />
 
   <div class="wrap menu-grid">
-    <header class="menu-head">
-      <p class="eyebrow menu-eyebrow" data-reveal>Eten &amp; drinken</p>
-      <h2 id="menu-title" class="menu-title display" data-lines>
-        <span class="line"><span>Menukaart</span></span>
-      </h2>
-    </header>
+    <div class="menu-main">
+      <header class="section-head">
+        <p class="eyebrow menu-eyebrow" data-reveal>Eten &amp; drinken</p>
+        <h2 id="menu-title" class="section-title menu-title display" data-lines>
+          <span class="line"><span>Menukaart</span></span>
+        </h2>
+        <p class="menu-intro" data-reveal>Kies een kaart. Hij opent als PDF in een nieuw tabblad.</p>
+      </header>
 
-    <ul class="menu-list" role="list">
-      {
-        menus.map((m, i) => (
-          <li data-reveal style={`--delay:${i * 0.08}s`}>
-            <a class="menu-row" href={m.file} target="_blank" rel="noopener" type="application/pdf">
-              <span class="menu-num">0{i + 1}</span>
-              <span class="menu-name script">{m.label}</span>
-              <span class="menu-note">{notes[m.key]}</span>
-              <span class="menu-open">
-                <span>Bekijk</span>
-                <span class="sr-only"> de {m.label.toLowerCase()}kaart (PDF, opent in een nieuw tabblad)</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" />
-                </svg>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+      <ul class="menu-list" role="list">
+        {
+          menus.map((m, i) => (
+            <li data-reveal style={`--delay:${i * 0.06}s`}>
+              <a class="menu-row" href={m.file} target="_blank" rel="noopener" type="application/pdf">
+                <span class="menu-text">
+                  <span class="menu-name script">{m.label}</span>
+                  <span class="menu-note">{notes[m.key]}</span>
+                </span>
+                <span class="menu-open">
+                  <span>Bekijk kaart</span>
+                  <span class="sr-only"> (PDF, opent in een nieuw tabblad)</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <div class="menu-art" aria-hidden="true">
-      <Image src={karaf} alt="" class="draw draw--karaf" widths={[200, 400]} sizes="12vw" data-parallax="-0.05" />
-      <Image src={gin} alt="" class="gin" widths={[320, 640, 900]} sizes="(min-width: 900px) 22vw, 50vw" data-parallax="0.07" />
-      <Image src={glas} alt="" class="draw draw--glas" widths={[160, 300]} sizes="8vw" data-parallax="-0.12" />
-      <Image src={fles} alt="" class="draw draw--fles" widths={[160, 320]} sizes="8vw" data-parallax="0.12" />
+      <Image src={gin} alt="" class="gin" widths={[320, 640, 900]} sizes="(min-width: 900px) 22rem, 12rem" />
     </div>
   </div>
 </section>
@@ -64,124 +59,83 @@ const notes: Record<string, string> = {
 <style>
   .menu {
     position: relative;
-    padding-block: calc(var(--section) * 1.05) var(--section);
+    padding-block: var(--section);
     overflow: clip;
     color: var(--sk-cream);
   }
   .leaf {
     position: absolute;
+    width: clamp(14rem, 30vw, 28rem);
+    left: -7%;
+    bottom: -8%;
+    rotate: 25deg;
+    opacity: 0.7;
     pointer-events: none;
   }
   .leaf :global(svg) {
     width: 100%;
     height: auto;
   }
-  .leaf--l {
-    width: clamp(14rem, 32vw, 30rem);
-    left: -8%;
-    bottom: -6%;
-    rotate: 25deg;
-  }
-  .leaf--r {
-    width: clamp(12rem, 26vw, 26rem);
-    right: -7%;
-    top: 4%;
-    rotate: -150deg;
-  }
 
   .menu-grid {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 2rem clamp(2rem, 5vw, 6rem);
-    align-items: start;
-  }
-  .menu-head {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 7rem);
+    align-items: center;
   }
   .menu-eyebrow {
     color: var(--sk-ink);
-    margin-bottom: 0.5rem;
   }
   .menu-title {
-    font-size: clamp(4.5rem, 1rem + 15vw, 15rem);
     color: var(--sk-gold);
-    line-height: 0.8;
-    text-shadow: 0.04em 0.04em 0 var(--sk-ink);
+  }
+  .menu-intro {
+    color: rgb(241 235 221 / 0.85);
   }
 
   .menu-list {
     list-style: none;
     padding: 0;
-    border-top: 2px solid var(--sk-ink);
-    margin-top: 1rem;
-  }
-  .menu-list li {
-    border-bottom: 2px solid var(--sk-ink);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: grid;
+    gap: 0.75rem;
   }
   .menu-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      'num name open'
-      'num note open';
-    column-gap: clamp(1rem, 3vw, 2.5rem);
+    display: flex;
     align-items: center;
-    padding-block: clamp(1.1rem, 2vw, 1.75rem);
-    padding-inline: 0.5rem;
-    isolation: isolate;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.4rem) clamp(1.1rem, 2.4vw, 1.75rem);
+    background: rgb(30 30 28 / 0.88);
+    transition: background-color 0.35s var(--ease-out);
   }
-  .menu-row::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--sk-ink);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.5s var(--ease-out);
-  }
-  .menu-row:hover::before,
-  .menu-row:focus-visible::before {
-    transform: scaleY(1);
-  }
-  .menu-num {
-    grid-area: num;
-    align-self: start;
-    padding-top: 0.6rem;
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.12em;
-    color: var(--sk-ink);
-    transition: color 0.4s;
+  .menu-text {
+    display: grid;
+    gap: 0.15rem;
   }
   .menu-name {
-    grid-area: name;
-    font-size: clamp(2.8rem, 1.6rem + 4vw, 5.2rem);
+    font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
     line-height: 1.05;
     color: var(--sk-cream);
-    transition: color 0.4s, transform 0.5s var(--ease-out);
   }
   .menu-note {
-    grid-area: note;
     font-stretch: 85%;
     font-size: var(--step--1);
     letter-spacing: 0.04em;
-    color: rgb(30 30 28 / 0.85);
-    transition: color 0.4s;
+    color: var(--sk-sand);
   }
   .menu-open {
-    grid-area: open;
+    flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
     font-family: var(--font-display);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--sk-ink);
-    transition: color 0.4s;
+    line-height: 1;
+    color: var(--sk-gold);
   }
   .menu-open svg {
     width: 2.25rem;
@@ -189,56 +143,27 @@ const notes: Record<string, string> = {
     padding: 0.4rem;
     border: 1.5px solid currentColor;
     border-radius: 50%;
-    transition: transform 0.5s var(--ease-out);
+    transition: transform 0.4s var(--ease-out), background-color 0.3s, color 0.3s;
   }
-  .menu-row:hover .menu-name,
-  .menu-row:focus-visible .menu-name {
-    color: var(--sk-gold);
-    transform: translateX(0.4rem);
+  .menu-row:hover,
+  .menu-row:focus-visible {
+    background: var(--sk-ink);
   }
-  .menu-row:hover .menu-num,
-  .menu-row:hover .menu-open,
-  .menu-row:focus-visible .menu-open {
-    color: var(--sk-gold);
-  }
-  .menu-row:hover .menu-note {
-    color: rgb(241 235 221 / 0.75);
-  }
-  .menu-row:hover .menu-open svg {
+  .menu-row:hover .menu-open svg,
+  .menu-row:focus-visible .menu-open svg {
     transform: rotate(45deg);
+    background: var(--sk-gold);
+    color: var(--sk-ink);
   }
 
   .menu-art {
-    position: relative;
-    min-height: 34rem;
-    align-self: stretch;
+    display: grid;
+    place-items: center;
   }
   .menu-art :global(.gin) {
-    position: absolute;
-    left: 50%;
-    top: 0;
     width: min(100%, 20rem);
-    translate: -50% 0;
-    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35));
-  }
-  .menu-art :global(.draw) {
-    position: absolute;
-    opacity: 0.9;
-  }
-  .menu-art :global(.draw--karaf) {
-    width: 9rem;
-    left: -4%;
-    bottom: 4%;
-  }
-  .menu-art :global(.draw--glas) {
-    width: 4.2rem;
-    right: 6%;
-    bottom: 0;
-  }
-  .menu-art :global(.draw--fles) {
-    width: 4.2rem;
-    right: -2%;
-    top: 6%;
+    height: auto;
+    filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.3));
   }
 
   @media (max-width: 899px) {
@@ -246,41 +171,6 @@ const notes: Record<string, string> = {
       grid-template-columns: 1fr;
     }
     .menu-art {
-      order: -1;
-      min-height: 0;
-      height: 17rem;
-      margin-top: -1rem;
-    }
-    .menu-art :global(.gin) {
-      width: 11rem;
-    }
-    .menu-art :global(.draw--karaf) {
-      width: 5.5rem;
-      left: 6%;
-      bottom: 0;
-    }
-    .menu-art :global(.draw--glas) {
-      width: 2.8rem;
-      right: 12%;
-    }
-    .menu-art :global(.draw--fles) {
-      width: 2.8rem;
-      right: 4%;
-      top: 0;
-    }
-    .menu-head {
-      grid-row: 1;
-    }
-    .menu-art {
-      grid-row: 2;
-    }
-    .menu-row {
-      grid-template-columns: 1fr auto;
-      grid-template-areas:
-        'name open'
-        'note open';
-    }
-    .menu-num {
       display: none;
     }
     .menu-open > span:first-child {
