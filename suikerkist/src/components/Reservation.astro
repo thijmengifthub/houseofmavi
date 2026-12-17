@@ -1,0 +1,189 @@
+---
+import Photo from './Photo.astro';
+import ReserveButton from './ReserveButton.astro';
+import ReservationEmbed from './ReservationEmbed.astro';
+import img from '../assets/photos/lunch-bruschetta-staand.jpg';
+import { reservation, hasReservation, contact } from '../config/site';
+
+const isEmbed = reservation.mode === 'embed' && reservation.url !== '';
+const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
+---
+
+<section class="reserve texture-ink" id="reserveren" aria-labelledby="reserve-title">
+  <div class="wrap reserve-grid">
+    <figure class="reserve-photo" data-reveal="clip">
+      <div class="reserve-photo-clip">
+      <div class="reserve-photo-inner" data-parallax="0.07">
+        <Photo
+          src={img}
+          alt="Een gedekte tafel bij Suikerkist met stracciatella en prosciutto op zuurdesembrood"
+          sizes="(min-width: 900px) 38vw, 100vw"
+          position="center 55%"
+        />
+      </div>
+      </div>
+      <span class="stamp script" aria-hidden="true">Tot zo!</span>
+    </figure>
+
+    <div class="reserve-body">
+      <p class="eyebrow reserve-eyebrow" data-reveal>Reserveren</p>
+      <h2 id="reserve-title" class="reserve-title display" data-lines>
+        <span class="line" style="--i:0"><span>Reserveer</span></span>
+        <span class="line" style="--i:1"><span>een <em>tafel</em></span></span>
+      </h2>
+
+      <ul class="moments" data-reveal style="--delay:.1s" aria-label="Momenten">
+        {moments.map((m) => <li>{m}</li>)}
+      </ul>
+
+      <div class="reserve-action" data-reveal style="--delay:.2s">
+        {
+          isEmbed ? (
+            <ReservationEmbed />
+          ) : hasReservation ? (
+            <ReserveButton label="Kies je datum & tijd" />
+          ) : (
+            <div class="fallback">
+              {(contact.phone || contact.email) && (
+                <p class="fallback-text">
+                  Reserveren kan
+                  {contact.phone && (
+                    <>
+                      {' '}telefonisch via{' '}
+                      <a class="link-line" href={`tel:${contact.phoneHref}`}>
+                        {contact.phone}
+                      </a>
+                    </>
+                  )}
+                  {contact.phone && contact.email && ' of'}
+                  {contact.email && (
+                    <>
+                      {' '}per mail via{' '}
+                      <a class="link-line" href={`mailto:${contact.email}`}>
+                        {contact.email}
+                      </a>
+                    </>
+                  )}
+                  .
+                </p>
+              )}
+              {!contact.phone && !contact.email && (
+                <p class="fallback-text">Online reserveren is binnenkort mogelijk.</p>
+              )}
+              {import.meta.env.DEV && (
+                <p class="config-hint">
+                  Reserveringstool nog niet gekoppeld: vul <code>reservation</code> in
+                  src/config/site.ts (mode 'link' of 'embed' + url).
+                </p>
+              )}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reserve {
+    position: relative;
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  .reserve-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+  .reserve-photo {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: visible;
+  }
+  .reserve-photo-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .reserve-photo-inner {
+    height: 112%;
+    margin-top: -6%;
+  }
+  .stamp {
+    position: absolute;
+    right: -1.5rem;
+    bottom: 2rem;
+    padding: 0.6rem 1.2rem 0.9rem;
+    background: var(--sk-red);
+    color: var(--sk-cream);
+    font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1;
+    transform: rotate(-7deg);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
+  }
+
+  .reserve-eyebrow {
+    color: var(--sk-gold);
+    margin-bottom: 1rem;
+  }
+  .reserve-title {
+    font-size: var(--step-4);
+    color: var(--sk-cream);
+  }
+  .reserve-title em {
+    font-style: normal;
+    color: var(--sk-gold);
+  }
+  .moments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin-block: 2rem 2.5rem;
+  }
+  .moments li {
+    padding: 0.45rem 0.9rem 0.35rem;
+    border: 1px solid rgb(214 190 108 / 0.5);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sk-sand);
+  }
+  .reserve-action :global(.btn) {
+    min-width: min(100%, 20rem);
+    font-size: 1.7rem;
+    min-height: 4rem;
+  }
+  .fallback {
+    display: grid;
+    gap: 1rem;
+    max-width: 40ch;
+  }
+  .fallback-text {
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 899px) {
+    .reserve-grid {
+      grid-template-columns: 1fr;
+    }
+    .reserve-photo {
+      aspect-ratio: 5 / 4;
+      margin-right: 1rem;
+    }
+    .stamp {
+      right: -1rem;
+      bottom: -1.25rem;
+    }
+    .reserve-title {
+      font-size: clamp(3.6rem, 17vw, 6rem);
+    }
+    .reserve-action :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

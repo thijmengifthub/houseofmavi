@@ -1,0 +1,146 @@
+---
+import Photo from './Photo.astro';
+import teamImg from '../assets/photos/team-gevel.jpg';
+import ratRaw from '../assets/brand/ratje.svg?raw';
+import { inlineSvg } from '../lib/svg';
+import { careers } from '../config/site';
+
+const rat = inlineSvg(ratRaw, { prefix: 'ratjob' });
+---
+
+<section class="careers texture-green" id="werken-bij" aria-labelledby="careers-title">
+  <div class="wrap careers-grid">
+    <figure class="careers-photo" data-reveal="clip">
+      <div class="careers-photo-inner" data-parallax="0.06">
+        <Photo
+          src={teamImg}
+          alt="Twee lachende medewerkers in leren Suikerkist-schorten aan de bar voor de gevel met het ratje"
+          sizes="(min-width: 900px) 34vw, 100vw"
+          position="center 30%"
+        />
+      </div>
+    </figure>
+
+    <div class="careers-body">
+      <div class="rat" aria-hidden="true" data-reveal="fade" set:html={rat} />
+      <p class="eyebrow careers-eyebrow" data-reveal>Werken bij Suikerkist</p>
+      <h2 id="careers-title" class="careers-title display" data-lines>
+        <span class="line" style="--i:0"><span>Word onderdeel van</span></span>
+        <span class="line" style="--i:1"><span>de <em>leukste horeca</em></span></span>
+        <span class="line" style="--i:2"><span>van Breda!</span></span>
+      </h2>
+      <p class="careers-text" data-reveal style="--delay:.1s">
+        Zin om aan de slag te gaan op onze bruisende horecalocatie midden op de Havermarkt in Breda? Bij Suikerkist
+        kom je terecht in een jong, enthousiast team waar gezelligheid en hard werken hand in hand gaan. Of je nu op
+        zoek bent naar een fulltime functie of een flexibele horeca bijbaan: we maken graag kennis met je!
+      </p>
+      <div class="careers-cta" data-reveal style="--delay:.2s">
+        {
+          careers.url ? (
+            <a class="btn btn--ink" href={careers.url} target="_blank" rel="noopener">
+              <span>Bekijk de vacatures</span>
+              <span class="sr-only">(opent in een nieuw tabblad)</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            import.meta.env.DEV && (
+              <p class="config-hint">
+                Werken-bij-link ontbreekt: vul <code>careers.url</code> in src/config/site.ts.
+              </p>
+            )
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .careers {
+    position: relative;
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  .careers-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+  .careers-photo {
+    order: 2;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    box-shadow: 1.25rem 1.25rem 0 var(--sk-ink);
+  }
+  .careers-photo-inner {
+    height: 112%;
+    margin-top: -6%;
+  }
+  .careers-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .careers-body {
+    position: relative;
+  }
+  .rat {
+    position: absolute;
+    right: clamp(0rem, 6vw, 5rem);
+    top: -2.5rem;
+    width: clamp(5rem, 10vw, 9.5rem);
+    rotate: 6deg;
+  }
+  .rat :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .careers-eyebrow {
+    color: var(--sk-ink);
+    margin-bottom: 1rem;
+  }
+  .careers-title {
+    font-size: var(--step-3);
+    color: var(--sk-cream);
+    max-width: 14ch;
+  }
+  .careers-title em {
+    font-style: normal;
+    color: var(--sk-ink);
+  }
+  .careers-text {
+    margin-top: 1.75rem;
+    max-width: 52ch;
+    color: var(--sk-cream);
+  }
+  .careers-cta {
+    margin-top: 2.25rem;
+  }
+  .careers-cta :global(.btn--ink:hover) {
+    color: var(--sk-ink);
+  }
+
+  @media (max-width: 899px) {
+    .careers-grid {
+      grid-template-columns: 1fr;
+    }
+    .careers-photo {
+      order: 0;
+      aspect-ratio: 4 / 5;
+      margin-right: 1.25rem;
+    }
+    .careers-title {
+      font-size: clamp(2.8rem, 12vw, 4.2rem);
+      padding-right: 5rem;
+    }
+    .rat {
+      top: 0.5rem;
+      width: 4.75rem;
+    }
+    .careers-cta :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

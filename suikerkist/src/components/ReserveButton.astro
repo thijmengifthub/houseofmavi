@@ -1,0 +1,28 @@
+---
+/**
+ * Eén plek voor alle "Reserveer"-knoppen.
+ * Het doel komt uit src/config/site.ts (reservation.mode / url).
+ */
+import { reserveHref, reserveIsExternal } from '../config/site';
+
+interface Props {
+  class?: string;
+  label?: string;
+  variant?: 'gold' | 'ghost' | 'ink';
+  [key: string]: unknown;
+}
+const { class: className = '', label = 'Reserveer een tafel', variant = 'gold', ...rest } = Astro.props;
+const variantClass = variant === 'ghost' ? 'btn--ghost' : variant === 'ink' ? 'btn--ink' : '';
+---
+
+<a
+  class:list={['btn', variantClass, className]}
+  href={reserveHref}
+  {...reserveIsExternal ? { target: '_blank', rel: 'noopener' } : {}}
+  data-reserve
+  {...rest}
+>
+  <span>{label}</span>
+  {reserveIsExternal && <span class="sr-only">(opent in een nieuw tabblad)</span>}
+  <span class="arrow" aria-hidden="true">→</span>
+</a>

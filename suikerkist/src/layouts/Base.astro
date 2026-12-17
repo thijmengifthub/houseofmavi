@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { site, contact, socials } from '../config/site';
+import ogImage from '../assets/photos/proosten-bovenaanzicht.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.title, description = site.description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, site.url).href;
+
+// Gestructureerde data: alleen met gegevens die echt zijn ingevuld.
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  description,
+  url: site.url,
+  image: ogUrl,
+  servesCuisine: ['Lunch', 'Borrel', 'Diner'],
+  address: {
+    '@type': 'PostalAddress',
+    ...(contact.street && { streetAddress: contact.street }),
+    ...(contact.postalCode && { postalCode: contact.postalCode }),
+    addressLocality: contact.city,
+    addressCountry: 'NL',
+  },
+  ...(contact.phoneHref && { telephone: contact.phoneHref }),
+  ...(contact.email && { email: contact.email }),
+  ...(socials.length && { sameAs: socials.map((s) => s.url) }),
+  hasMenu: new URL('/#menukaart', site.url).href,
+};
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Proosten met wijn en gin-tonic aan tafel bij Suikerkist" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <!-- Kritische lettertypen vooraf laden -->
+    <link rel="preload" href="/fonts/big-noodle-titling.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bahnschrift.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Naar de inhoud</a>
+    <slot />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

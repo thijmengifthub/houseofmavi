@@ -1,0 +1,81 @@
+---
+/**
+ * Langzaam lopende band met de merkslogans uit het logo.
+ * Stopt bij prefers-reduced-motion en pauzeert bij hover.
+ */
+const items = ['Beer', 'Gin', 'Bar', 'Good Vibes', 'Plenty of drinks', 'and great food'];
+const row = [...items, ...items];
+---
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    {
+      [0, 1].map(() => (
+        <ul class="band-group">
+          {row.map((t, i) => (
+            <li class={i % 2 ? 'script' : 'display'}>
+              {t}
+              <span class="star">✦</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    background: var(--sk-gold);
+    color: var(--sk-ink);
+    padding-block: 0.85rem 0.7rem;
+    transform: rotate(-1.6deg);
+    margin-block: -1.6rem;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.3);
+  }
+  .band-track {
+    display: flex;
+    width: max-content;
+    animation: band 60s linear infinite;
+  }
+  .band:hover .band-track {
+    animation-play-state: paused;
+  }
+  .band-group {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+  }
+  .band-group li {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    white-space: nowrap;
+    font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem);
+    line-height: 1;
+  }
+  .band-group li.script {
+    font-size: clamp(1.5rem, 1rem + 1.4vw, 2.3rem);
+    color: var(--sk-green-dark);
+  }
+  .star {
+    font-family: var(--font-body);
+    font-size: 0.55em;
+    color: var(--sk-ink);
+  }
+  @keyframes band {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band-track {
+      animation: none;
+    }
+  }
+</style>

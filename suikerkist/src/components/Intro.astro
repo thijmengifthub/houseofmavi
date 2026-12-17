@@ -1,0 +1,248 @@
+---
+import Photo from './Photo.astro';
+import serviceImg from '../assets/photos/bediening-aan-tafel.jpg';
+import blondImg from '../assets/photos/suikerkist-blond-terras.jpg';
+import ratRaw from '../assets/brand/ratje.svg?raw';
+import { inlineSvg } from '../lib/svg';
+
+// Het ratje is zwart; op de donkere achtergrond tonen we het in crème.
+const ratSvg = inlineSvg(ratRaw, {
+  prefix: 'rat',
+  recolor: { '#3a383b': '#f1ebdd', '#060607': '#f1ebdd', '#0c0b0c': '#f1ebdd', '#2d2b2e': '#f1ebdd', '#272528': '#f1ebdd', '#141314': '#f1ebdd' },
+});
+---
+
+<section class="intro texture-ink" id="over" aria-labelledby="intro-title">
+  <div class="wrap intro-grid">
+    <h2 id="intro-title" class="statement display" data-lines>
+      <span class="line" style="--i:0"><span>Geen stijf gedoe,</span></span>
+      <span class="line" style="--i:1"><span>maar <em>échte Brabantse</em></span></span>
+      <span class="line" style="--i:2"><span><em>gastvrijheid.</em></span></span>
+    </h2>
+
+    <figure class="shot shot--main" data-reveal="clip">
+      <div class="shot-inner" data-parallax="0.06">
+        <Photo
+          src={serviceImg}
+          alt="Een medewerker van Suikerkist in leren schort schenkt rode wijn in voor lachende gasten aan tafel"
+          sizes="(min-width: 900px) 62vw, 100vw"
+        />
+      </div>
+    </figure>
+
+    <figure class="shot shot--side" data-reveal="clip" style="--delay:.15s">
+      <div class="shot-inner" data-parallax="-0.08">
+        <Photo
+          src={blondImg}
+          alt="Suikerkist Blond van Frontaal Brewing Co. wordt ingeschonken op het terras"
+          sizes="(min-width: 900px) 28vw, 60vw"
+          position="center 40%"
+        />
+      </div>
+    </figure>
+
+    <div class="copy copy--a" data-reveal>
+      <p class="lede">
+        Suikerkist is hét Urban Grand Café op de Havermarkt waar iedereen zichzelf mag zijn.
+      </p>
+    </div>
+    <div class="copy copy--b" data-reveal style="--delay:.1s">
+      <p>
+        Of je nu een dagje in Breda bent, onze vaste lokale gast, of een gezellige borrelaar: bij Suikerkist is
+        iedereen welkom.
+      </p>
+    </div>
+
+    <div class="unique">
+      <p class="eyebrow unique-q" data-reveal>Wat ons uniek maakt?</p>
+      <p class="unique-list display" data-lines>
+        <span class="line" style="--i:0"><span>We durven.</span></span>
+        <span class="line" style="--i:1"><span>We hebben kennis.</span></span>
+      </p>
+      <p class="unique-more" data-reveal style="--delay:.2s">
+        En we staan altijd voor je klaar met topservice, een glimlach en heerlijk eten &amp; drinken.
+      </p>
+    </div>
+
+    <div class="signoff">
+      <p class="signoff-text script" data-reveal>Dit is Suikerkist.</p>
+      <div class="rat" aria-hidden="true" data-reveal="fade" style="--delay:.25s" set:html={ratSvg} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    overflow-x: clip;
+    padding-block: var(--section) calc(var(--section) * 0.85);
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .statement {
+    grid-column: 1 / span 11;
+    font-size: var(--step-4);
+    color: var(--sk-cream);
+    margin-bottom: clamp(3rem, 6vw, 6rem);
+  }
+  .statement em {
+    font-style: normal;
+    color: var(--sk-gold);
+  }
+
+  .shot {
+    position: relative;
+    overflow: hidden;
+    background: var(--sk-ink-soft);
+  }
+  .shot-inner {
+    height: 112%;
+    margin-top: -6%;
+  }
+  .shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .shot--main {
+    grid-column: 1 / span 8;
+    grid-row: 2 / span 2;
+    aspect-ratio: 3 / 2;
+  }
+  .shot--side {
+    grid-column: 10 / span 3;
+    grid-row: 2;
+    aspect-ratio: 2 / 3;
+    margin-top: clamp(4rem, 12vw, 12rem);
+    align-self: start;
+  }
+
+  .copy {
+    max-width: 34ch;
+  }
+  .copy--a {
+    grid-column: 9 / span 4;
+    grid-row: 3;
+    align-self: end;
+    margin-top: 2rem;
+    padding-left: clamp(0rem, 2vw, 1.5rem);
+  }
+  .copy--b {
+    grid-column: 2 / span 5;
+    grid-row: 4;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--sk-cream);
+  }
+  .copy--b p {
+    color: rgb(241 235 221 / 0.82);
+  }
+
+  .unique {
+    grid-column: 7 / span 6;
+    grid-row: 4 / span 2;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(214 190 108 / 0.4);
+  }
+  .unique-q {
+    color: var(--sk-gold);
+    margin-bottom: 1rem;
+  }
+  .unique-list {
+    font-size: var(--step-3);
+    color: var(--sk-cream);
+    line-height: 0.92;
+  }
+  .unique-more {
+    margin-top: 1.5rem;
+    max-width: 38ch;
+    color: rgb(241 235 221 / 0.82);
+  }
+
+  .signoff {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: clamp(3rem, 8vw, 7rem);
+  }
+  .signoff-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: clamp(3.4rem, 1.5rem + 8vw, 9.5rem);
+    line-height: 1;
+    color: var(--sk-gold);
+    transform: rotate(-4deg);
+    transform-origin: left bottom;
+  }
+  .rat {
+    width: clamp(7rem, 14vw, 13rem);
+    flex: none;
+  }
+  .rat :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 899px) {
+    .intro-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .statement {
+      grid-column: 1 / -1;
+      font-size: clamp(3.1rem, 13vw, 5rem);
+    }
+    .shot--main {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-inline: calc(var(--gutter) * -1);
+    }
+    .shot--side {
+      grid-column: 3 / -1;
+      grid-row: auto;
+      margin-top: -3.5rem;
+      width: 100%;
+      box-shadow: 0 20px 40px rgb(0 0 0 / 0.45);
+    }
+    .copy--a {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 2.5rem;
+      padding-left: 0;
+    }
+    .copy--b {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      margin-top: 1.25rem;
+    }
+    .unique {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .unique-list {
+      font-size: clamp(2.6rem, 11vw, 4rem);
+    }
+    .signoff {
+      grid-row: auto;
+      gap: 1rem;
+    }
+    .signoff-text {
+      font-size: clamp(3rem, 15vw, 4.5rem);
+    }
+    .rat {
+      width: 5.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,272 @@
+---
+import Logo from './Logo.astro';
+import ReserveButton from './ReserveButton.astro';
+import { hasReservation } from '../config/site';
+
+const nav = [
+  { href: '#menukaart', label: 'Menukaart' },
+  { href: '#reserveren', label: 'Reserveren' },
+  { href: '#werken-bij', label: 'Werken bij' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="bar">
+    <a href="#top" class="brand" aria-label="Suikerkist, naar boven">
+      <Logo class="brand-logo" title="Suikerkist" />
+    </a>
+
+    <nav class="nav" aria-label="Hoofdnavigatie">
+      <ul>
+        {
+          nav
+            .filter((n) => n.href !== '#reserveren')
+            .map((n) => (
+              <li>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <ReserveButton class="header-cta" label={hasReservation ? 'Reserveer' : 'Reserveren'} />
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu openen</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav texture-green" id="mobile-nav" data-mobile-nav hidden>
+    <nav aria-label="Mobiele navigatie">
+      <ol>
+        {
+          nav.map((n, i) => (
+            <li style={`--i:${i}`}>
+              <a href={n.href} data-close-nav>
+                <span class="num">0{i + 1}</span>
+                <span class="display">{n.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <p class="mobile-nav-tag script">Beer, Gin, Bar &amp; Good Vibes</p>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
+    transition: background-color 0.4s, box-shadow 0.4s;
+  }
+  .bar::before {
+    /* subtiele schaduw voor leesbaarheid boven de hero-foto */
+    content: '';
+    position: absolute;
+    inset: 0 0 -2.5rem;
+    z-index: -1;
+    background: linear-gradient(rgb(12 12 11 / 0.65), transparent);
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  :global(.is-scrolled) .bar {
+    background-color: rgb(30 30 28 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgb(214 190 108 / 0.18);
+  }
+  :global(.is-scrolled) .bar::before {
+    opacity: 0;
+  }
+  :global(.is-hidden) {
+    transform: translateY(-100%);
+  }
+
+  .brand {
+    display: block;
+    flex: none;
+  }
+  .brand :global(.brand-logo) {
+    width: clamp(8.5rem, 7rem + 5vw, 11.5rem);
+    height: auto;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .brand:hover :global(.brand-logo) {
+    transform: rotate(-2deg) scale(1.03);
+  }
+
+  .nav ul {
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    list-style: none;
+    padding: 0;
+  }
+  .nav a {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sk-cream);
+    padding-block: 0.4rem;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.1rem;
+    height: 2px;
+    background: var(--sk-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .nav a:hover::after,
+  .nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .actions :global(.header-cta) {
+    min-height: 2.75rem;
+    padding: 0.7rem 1.15rem 0.6rem;
+    font-size: 1.3rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+  }
+  .burger {
+    position: relative;
+    display: block;
+    width: 1.6rem;
+    height: 0.75rem;
+  }
+  .burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--sk-cream);
+    transition: transform 0.4s var(--ease-out), top 0.3s;
+  }
+  .burger span:first-child {
+    top: 0;
+  }
+  .burger span:last-child {
+    top: calc(100% - 2px);
+  }
+  [aria-expanded='true'] .burger span:first-child {
+    top: calc(50% - 1px);
+    transform: rotate(45deg);
+  }
+  [aria-expanded='true'] .burger span:last-child {
+    top: calc(50% - 1px);
+    transform: rotate(-45deg);
+  }
+
+  /* Mobiele navigatie (volledig scherm) */
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 2.5rem;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s var(--ease-in-out);
+  }
+  .mobile-nav.is-open {
+    clip-path: inset(0 0 0 0);
+  }
+  .mobile-nav ol {
+    list-style: none;
+    padding: 0;
+  }
+  .mobile-nav li {
+    border-bottom: 1px solid rgb(241 235 221 / 0.25);
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+    transition-delay: calc(0.15s + var(--i) * 0.06s);
+  }
+  .mobile-nav.is-open li {
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.9rem 0.6rem;
+  }
+  .mobile-nav .num {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sk-ink);
+    letter-spacing: 0.1em;
+  }
+  .mobile-nav .display {
+    font-size: clamp(3rem, 14vw, 5rem);
+    color: var(--sk-cream);
+  }
+  .mobile-nav a:hover .display {
+    color: var(--sk-gold);
+  }
+  .mobile-nav-tag {
+    font-size: 1.9rem;
+    color: var(--sk-ink);
+  }
+
+  @media (max-width: 860px) {
+    .nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: grid;
+    }
+  }
+  @media (max-width: 420px) {
+    .actions :global(.header-cta) {
+      font-size: 1.15rem;
+      padding-inline: 0.85rem;
+    }
+    .actions :global(.header-cta .arrow) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+/**
+ * ============================================================================
+ *  PLEK VOOR DE OFFICIËLE RESERVERINGSWIDGET
+ * ============================================================================
+ *  Wordt gebruikt als reservation.mode = 'embed' in src/config/site.ts.
+ *
+ *  Optie A (standaard): de boekingspagina van de aanbieder wordt als iframe
+ *  getoond met reservation.url.
+ *
+ *  Optie B: de aanbieder (bv. Zenchef) levert een eigen script/snippet aan.
+ *  Vervang dan de <iframe> hieronder door die snippet. Gebruik voor externe
+ *  scripts `<script is:inline src="…"></script>` zodat Astro ze niet bundelt.
+ *  Werk daarna ook de Content-Security-Policy bij als je die instelt.
+ * ============================================================================
+ */
+import { reservation } from '../config/site';
+---
+
+<div class="embed" style={`--embed-h:${reservation.embedHeight}px`}>
+  <iframe
+    src={reservation.url}
+    title={`Reserveer een tafel bij Suikerkist via ${reservation.provider}`}
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="payment"></iframe>
+</div>
+
+<style>
+  .embed {
+    width: 100%;
+    background: var(--sk-cream);
+    border: 2px solid var(--sk-gold);
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: var(--embed-h);
+    border: 0;
+  }
+</style>

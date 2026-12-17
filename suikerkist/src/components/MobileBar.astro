@@ -1,0 +1,68 @@
+---
+/**
+ * Vaste actiebalk onderin op mobiel: menukaart + reserveren altijd binnen
+ * duimbereik. Verschijnt na de hero, verdwijnt bij de footer.
+ */
+import { reserveHref, reserveIsExternal } from '../config/site';
+---
+
+<div class="mbar" data-mobile-bar aria-hidden="true">
+  <a class="mbar-btn mbar-btn--menu" href="#menukaart" tabindex="-1">Menukaart</a>
+  <a
+    class="mbar-btn mbar-btn--reserve"
+    href={reserveHref}
+    tabindex="-1"
+    {...reserveIsExternal ? { target: '_blank', rel: 'noopener' } : {}}
+  >
+    Reserveer
+  </a>
+</div>
+
+<style>
+  .mbar {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .mbar {
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: rgb(30 30 28 / 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 0 0 1px rgb(214 190 108 / 0.25),
+        0 18px 40px rgb(0 0 0 / 0.45);
+      transform: translateY(160%);
+      transition: transform 0.55s var(--ease-out);
+    }
+    .mbar.is-visible {
+      transform: none;
+    }
+  }
+  .mbar-btn {
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding-top: 0.15rem;
+  }
+  .mbar-btn--menu {
+    color: var(--sk-cream);
+    border: 1.5px solid rgb(241 235 221 / 0.45);
+  }
+  .mbar-btn--reserve {
+    background: var(--sk-gold);
+    color: var(--sk-ink);
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+/**
+ * Suikerkist-logo (2022) als inline SVG.
+ * variant 'light' (standaard): op donkere achtergronden wordt de
+ * schaduwlaag (#1e1e1c) in zwart-groen weergegeven zodat het reliëf blijft.
+ */
+import raw from '../assets/brand/logo-suikerkist.svg?raw';
+
+interface Props {
+  class?: string;
+  title?: string;
+  shadow?: string;
+}
+const { class: className = '', title = 'Suikerkist', shadow = '#0c0c0b' } = Astro.props;
+
+const svg = raw
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\s+id="Laag_1"/, '')
+  .replace(/\.st1\s*\{\s*fill:\s*#1e1e1c;\s*\}/, `.st1{fill:var(--logo-shadow, ${shadow});}`)
+  .replace(/\.st0\s*\{\s*fill:\s*#d6be6b;\s*\}/, '.st0{fill:var(--logo-gold, #d6be6c);}')
+  // Unieke classnamen zodat meerdere logo's op één pagina niet botsen
+  .replace(/st([01])/g, 'sklogo$1')
+  .replace('<svg ', `<svg role="img" aria-label="${title}" class="${className}" `);
+---
+
+<Fragment set:html={svg} />

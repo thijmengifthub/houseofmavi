@@ -1,0 +1,25 @@
+{
+  "name": "suikerkist-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-page website voor Suikerkist, Urban Grand Café op de Havermarkt in Breda.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "optimize:photos": "node scripts/optimize-photos.mjs"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}
