@@ -41,7 +41,17 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
           isEmbed ? (
             <ReservationEmbed />
           ) : hasReservation ? (
-            <ReserveButton label="Kies je datum & tijd" />
+            <>
+              <ReserveButton label="Kies je datum & tijd" />
+              {contact.phone && (
+                <p class="reserve-phone">
+                  Liever even bellen?{' '}
+                  <a class="link-line" href={`tel:${contact.phoneHref}`}>
+                    {contact.phone}
+                  </a>
+                </p>
+              )}
+            </>
           ) : (
             <div class="fallback">
               {(contact.phone || contact.email) && (
@@ -156,6 +166,13 @@ const moments = ['Lunch', 'Borrel', 'Diner', 'Terras'];
     min-width: min(100%, 20rem);
     font-size: 1.7rem;
     min-height: 4rem;
+  }
+  .reserve-phone {
+    margin-top: 1.25rem;
+    color: var(--sk-sand);
+  }
+  .reserve-phone a {
+    color: var(--sk-cream);
   }
   .fallback {
     display: grid;

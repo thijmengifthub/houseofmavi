@@ -46,9 +46,9 @@ export const reservation: {
   provider: string;
   embedHeight: number;
 } = {
-  mode: 'none',
-  url: '', // bv. de boekingslink die Zenchef aanlevert
-  provider: 'Zenchef',
+  mode: 'link',
+  url: 'https://www.sevenrooms.com/explore/suikerkist/reservations/create/search/',
+  provider: 'SevenRooms',
   embedHeight: 720,
 };
 
@@ -70,7 +70,7 @@ export const primaryMenu = '#menukaart';
  *  WERKEN BIJ
  * ------------------------------------------------------------------------ */
 export const careers = {
-  url: '', // externe werken-bij-website, bv. 'https://werkenbij…'
+  url: 'https://werkenbijvanaschhoreca.nl/vacatures/?brx_tvnkkc%5B%5D=suikerkist',
 };
 
 /* ---------------------------------------------------------------------------
@@ -78,27 +78,36 @@ export const careers = {
  *  Alleen ingevulde velden worden getoond.
  * ------------------------------------------------------------------------ */
 export const contact = {
-  street: '', // straat + huisnummer, bv. 'Havermarkt 00'
+  street: 'Havermarkt 2',
   area: 'Havermarkt',
-  postalCode: '',
+  postalCode: '4811 WG',
   city: 'Breda',
-  phone: '', // weergave, bv. '076 000 00 00'
-  phoneHref: '', // bv. '+31760000000'
+  phone: '076 303 1141',
+  phoneHref: '+31763031141',
   email: '',
-  mapsUrl: '', // link naar Google Maps
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Suikerkist%2C+Havermarkt+2%2C+4811+WG+Breda'
 };
 
 /* ---------------------------------------------------------------------------
  *  OPENINGSTIJDEN
- *  Voorbeeld: { days: 'Ma t/m do', hours: '10:00 – 00:00' }
+ *  `schema` is de notatie voor Google (schema.org), bv. 'Mo-We 12:00-23:00'.
  * ------------------------------------------------------------------------ */
-export const openingHours: { days: string; hours: string }[] = [];
+export const openingHours: { days: string; hours: string; schema: string }[] = [
+  { days: 'Ma t/m wo', hours: '12:00 – 23:00', schema: 'Mo-We 12:00-23:00' },
+  { days: 'Donderdag', hours: '12:00 – 00:00', schema: 'Th 12:00-24:00' },
+  { days: 'Vr & za', hours: '12:00 – 01:00', schema: 'Fr-Sa 12:00-01:00' },
+  { days: 'Zondag', hours: '12:00 – 23:00', schema: 'Su 12:00-23:00' },
+];
 
 /* ---------------------------------------------------------------------------
  *  SOCIAL MEDIA
  *  Voorbeeld: { label: 'Instagram', url: 'https://www.instagram.com/…' }
  * ------------------------------------------------------------------------ */
-export const socials: { label: string; url: string }[] = [];
+export const socials: { label: string; url: string }[] = [
+  { label: 'Instagram', url: 'https://www.instagram.com/suikerkist/' },
+  { label: 'Facebook', url: 'https://www.facebook.com/suikerkist' },
+  { label: 'TikTok', url: 'https://www.tiktok.com/@suikerkist' },
+];
 
 /* ---------------------------------------------------------------------------
  *  Afgeleide helpers (niet aanpassen)

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, contact, socials } from '../config/site';
+import { site, contact, socials, openingHours, reservation } from '../config/site';
 import ogImage from '../assets/photos/proosten-bovenaanzicht.jpg';
 import { getImage } from 'astro:assets';
 
@@ -33,6 +33,9 @@ const jsonLd: Record<string, unknown> = {
   ...(contact.phoneHref && { telephone: contact.phoneHref }),
   ...(contact.email && { email: contact.email }),
   ...(socials.length && { sameAs: socials.map((s) => s.url) }),
+  ...(openingHours.length && { openingHours: openingHours.map((h) => h.schema) }),
+  ...(reservation.url && { acceptsReservations: reservation.url }),
+  priceRange: '€10–40',
   hasMenu: new URL('/#menukaart', site.url).href,
 };
 ---

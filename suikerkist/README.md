@@ -50,14 +50,14 @@ Een leeg veld (`''` of `[]`) wordt op de site niet getoond, zodat er nooit lege 
 | Openingstijden | `openingHours` | Bijv. `{ days: 'Ma t/m do', hours: '10:00 – 00:00' }` |
 | Social media | `socials` | Bijv. `{ label: 'Instagram', url: 'https://…' }` |
 
-### Reserveringstool koppelen (bijv. Zenchef)
+### Reserveringstool koppelen
 
-De definitieve tool en de integratiegegevens volgen nog. Daarom staat de koppeling uit (`mode: 'none'`). Er is geen fictief systeem ingebouwd.
+Nu staat reserveren op **SevenRooms** in de stand `mode: 'link'`: elke "Reserveer"-knop opent de SevenRooms-boekingspagina in een nieuw tabblad. Overstappen naar een andere tool (bijv. Zenchef) doe je door `url` en `provider` te wijzigen, of door een van de andere standen te kiezen.
 
 Alle "Reserveer"-knoppen (header, hero, sectie, footer, mobiele balk) lezen uit dezelfde config via [`src/components/ReserveButton.astro`](src/components/ReserveButton.astro). Er zijn drie standen:
 
-1. **`mode: 'none'`** (huidige stand): knoppen scrollen naar de sectie `#reserveren`. Daar staan het telefoonnummer en/of e-mailadres uit `contact`, of anders de tekst "Online reserveren is binnenkort mogelijk."
-2. **`mode: 'link'`**: vul bij `url` de boekingslink van de aanbieder in. Alle knoppen openen die link in een nieuw tabblad.
+1. **`mode: 'none'`**: knoppen scrollen naar de sectie `#reserveren`. Daar staan het telefoonnummer en/of e-mailadres uit `contact`, of anders de tekst "Online reserveren is binnenkort mogelijk."
+2. **`mode: 'link'`** (huidige stand): vul bij `url` de boekingslink van de aanbieder in. Alle knoppen openen die link in een nieuw tabblad.
    ```ts
    export const reservation = { mode: 'link', url: 'https://…', provider: 'Zenchef', embedHeight: 720 };
    ```
@@ -200,11 +200,11 @@ Alles staat in [`src/scripts/motion.ts`](src/scripts/motion.ts) en `global.css`:
 
 ## Nog aan te leveren
 
-1. **Reserveringstool**: boekingslink of widget-snippet (zie hierboven).
-2. **Werken-bij-URL** voor `careers.url`.
-3. **Adres** (straat + huisnummer, postcode), **telefoon**, **e-mail**, **openingstijden**, **social media**.
-4. **Definitief domein** voor `site.url`, `robots.txt` en `sitemap.xml`.
-5. **Licenties lettertypen en beeld**, zie hieronder.
+Reservering (SevenRooms), werken-bij-link, adres, telefoon, openingstijden en social media zijn ingevuld in `src/config/site.ts`. Nog open:
+
+1. **E-mailadres** voor `contact.email` (optioneel; zonder e-mail wordt het gewoon niet getoond).
+2. **Definitief domein** voor `site.url`, `robots.txt` en `sitemap.xml` (nu `https://www.suikerkist.nl`).
+3. **Licenties lettertypen en beeld**, zie hieronder.
 
 ### Licenties: controleren vóór livegang
 
