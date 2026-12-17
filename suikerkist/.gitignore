@@ -1,16 +1,7 @@
-# build output
+node_modules/
 dist/
 .astro/
-
-# dependencies
-node_modules/
-
-# logs
-npm-debug.log*
-
-# environment
 .env
 .env.*
-
-# OS
+*.log
 .DS_Store
